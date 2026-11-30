@@ -29,6 +29,12 @@ For store distribution, describe why a customer would install the app. Apple rev
 
 Ask the booking provider for documentation and a test environment. Pick the hardest action in the first release. For a reschedule, can the integration identify the customer, retrieve their booking, find a free slot, change it and return the updated confirmation? What happens if someone else takes the last slot first? A public calendar proves that you can display availability. Only a successful change in the booking system proves that you can reschedule.
 
+### A message to send your booking provider
+
+> We'd like customers to be able to reschedule an existing appointment in our app. Could you share your API documentation and tell us how to get a test account? We want to sign in as a customer, retrieve their booking, choose an available slot and confirm the change. What response should the app expect if another customer takes that slot first? Does the original booking stay in place?
+
+Include the provider's reply when you ask for an estimate. If the provider offers a read-only schedule and a link to a hosted booking form, say so. Your developer can then price opening that form separately from completing the change inside the app.
+
 The same distinction comes up in education. In a DartWay agency project, a learner bought a course on an external platform and opened lessons in the app. A refund had to remove access as well. Both events were part of the mobile scope even though neither appeared in the screen mockup. [Course app case study](/work/nda-courses/)
 
 **What to send for an estimate:** the current mobile URL, one customer journey, the devices and stores you need, and who controls the site and API. Name the one outcome you need to test on a real phone. [One-page app brief](/guides/fixed-price-app-brief/)
