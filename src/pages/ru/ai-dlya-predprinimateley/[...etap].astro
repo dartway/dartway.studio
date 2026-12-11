@@ -25,9 +25,9 @@ const Chapter = current.component;
 const next = stages[index + 1];
 const previous = stages[index - 1];
 const href = (slug: string) => slug ? base + slug + '/' : base;
-const title = 'Нейросети для экспертов и предпринимателей';
+const title = 'Расширяем границы возможного';
 ---
-<SiteLayout lang="ru" translated={false} title={current.label + ' · ' + title + ' | DartWay'} description="От идеи до собственного продукта. Примеры, инструменты и практические задания Евгения Новикова для экспертов и предпринимателей." pageType="article">
+<SiteLayout lang="ru" translated={false} title={current.label + ' · ' + title + ' | DartWay'} description="Нейросети для экспертов и предпринимателей. Примеры, инструменты и практические задания Евгения Новикова." pageType="article">
   <script slot="head" is:inline>
     try {
       const saved = localStorage.getItem('dartway-workshop-theme');
@@ -38,7 +38,7 @@ const title = 'Нейросети для экспертов и предприн�
   <div class="workshop-hero">
     <div class="wrap workshop-heading">
       <h1>{title}</h1>
-      <p class="workshop-subtitle">От идеи до собственного продукта</p>
+      <p class="workshop-subtitle">Нейросети для экспертов и предпринимателей</p>
       <p class="workshop-author"><img src="/img/founder.jpg" alt="" width="32" height="32" /> Евгений Новиков</p>
     </div>
   </div>
