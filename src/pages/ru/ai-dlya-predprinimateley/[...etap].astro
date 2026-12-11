@@ -1,0 +1,94 @@
+---
+import SiteLayout from '../../../components/SiteLayout.astro';
+import Paradox from '../../../components/workshop/Paradox.astro';
+import Tools from '../../../components/workshop/Tools.astro';
+import AiOs from '../../../components/workshop/AiOs.astro';
+import Content from '../../../components/workshop/Content.astro';
+import Product from '../../../components/workshop/Product.astro';
+import '../../../styles/workshop.css';
+
+export function getStaticPaths() {
+  return [undefined, 'instrumenty', 'ai-os', 'kontent', 'produktivizatsiya'].map(etap => ({ params: { etap } }));
+}
+
+const base = '/ru/ai-dlya-predprinimateley/';
+const stages = [
+  { slug: '', label: 'Парадокс ИИ', component: Paradox },
+  { slug: 'instrumenty', label: 'Claude Code и Codex', component: Tools },
+  { slug: 'ai-os', label: 'AI OS', component: AiOs },
+  { slug: 'kontent', label: 'Золотая неделя', component: Content },
+  { slug: 'produktivizatsiya', label: 'Продуктивизация', component: Product },
+];
+const index = stages.findIndex(stage => stage.slug === (Astro.params.etap ?? ''));
+const current = stages[index];
+const Chapter = current.component;
+const next = stages[index + 1];
+const previous = stages[index - 1];
+const href = (slug: string) => slug ? base + slug + '/' : base;
+const title = 'Нейросети для экспертов и предпринимателей';
+---
+<SiteLayout lang="ru" translated={false} title={current.label + ' · ' + title + ' | DartWay'} description="От идеи до собственного продукта. Примеры, инструменты и практические задания Евгения Новикова для экспертов и предпринимателей." pageType="article">
+  <script slot="head" is:inline>
+    try {
+      const saved = localStorage.getItem('dartway-workshop-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.workshopTheme = saved;
+    } catch {}
+  </script>
+  <button slot="header-actions" type="button" class="theme-switch" hidden aria-label="Тёмная тема" title="Переключить тему" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label"> Тёмная тема</span></button>
+  <div class="workshop-hero">
+    <div class="wrap workshop-heading">
+      <h1>{title}</h1>
+      <p class="workshop-subtitle">От идеи до собственного продукта</p>
+      <p class="workshop-author"><img src="/img/founder.jpg" alt="" width="32" height="32" /> Евгений Новиков</p>
+    </div>
+  </div>
+  <div class="workshop-nav">
+    <nav class="wrap stage-links" aria-label="Этапы">
+      {stages.map(stage => <a href={href(stage.slug)} aria-current={stage === current ? 'page' : undefined}>{stage.label}</a>)}
+    </nav>
+  </div>
+  <div class="wrap workshop-body">
+    <article class="chapter"><Chapter /></article>
+    <nav class="chapter-pager" aria-label="Переход между этапами">
+      {previous && <a rel="prev" href={href(previous.slug)}>← {previous.label}</a>}
+      {next && <a rel="next" href={href(next.slug)}>{next.label} →</a>}
+    </nav>
+  </div>
+  <script>
+    const themeButton = document.querySelector<HTMLButtonElement>('.theme-switch')!;
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    function syncTheme() {
+      const dark = (root.dataset.workshopTheme ?? (system.matches ? 'dark' : 'light')) === 'dark';
+      themeButton.setAttribute('aria-pressed', String(dark));
+      const color = getComputedStyle(document.body).backgroundColor;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+    }
+    themeButton.hidden = false;
+    syncTheme();
+    system.addEventListener('change', syncTheme);
+    themeButton.addEventListener('click', () => {
+      const value = themeButton.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+      root.dataset.workshopTheme = value;
+      try { localStorage.setItem('dartway-workshop-theme', value); } catch {}
+      syncTheme();
+    });
+    for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
+      button.addEventListener('click', async () => {
+        const prompt = document.getElementById(button.dataset.copy!)!;
+        const status = button.nextElementSibling!;
+        try {
+          await navigator.clipboard.writeText(prompt.innerText);
+          status.textContent = 'Скопировано';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(prompt);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          status.textContent = 'Текст выделен. Скопируйте его.';
+        }
+      });
+    }
+  </script>
+</SiteLayout>

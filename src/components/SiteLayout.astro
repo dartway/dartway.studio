@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-const { lang = 'en', title, description, image: pageImage, pageType = 'website' } = Astro.props;
+const { lang = 'en', title, description, image: pageImage, pageType = 'website', translated = true } = Astro.props;
 const ru = lang === 'ru';
 const image = pageImage ?? (ru ? '/og-ru.png' : '/og-en.png');
 const prefix = ru ? '/ru' : '';
@@ -19,9 +19,11 @@ const email = 'mailto:evgenii@dartway.studio';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {translated && <>
     <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site).href} />
     <link rel="alternate" hreflang="ru" href={new URL(ruPath, Astro.site).href} />
     <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site).href} />
+    </>}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -55,7 +57,8 @@ const email = 'mailto:evgenii@dartway.studio';
           <a href={`${prefix}/#faq`}>FAQ</a>
         </nav>
         <div class="top-actions">
-          <a class="lang" href={switchHref} data-lang={ru ? 'en' : 'ru'} data-cta="lang" aria-label={ru ? 'English version' : 'Русская версия'}>{ru ? 'EN' : 'RU'}</a>
+          <slot name="header-actions" />
+          {translated && <a class="lang" href={switchHref} data-lang={ru ? 'en' : 'ru'} data-cta="lang" aria-label={ru ? 'English version' : 'Русская версия'}>{ru ? 'EN' : 'RU'}</a>}
           <a class="btn btn-small" href={`${prefix}/#contact`} data-to-contact data-cta="nav-price">{ru ? 'Получить цену' : 'Get a price'}</a>
         </div>
       </div>
