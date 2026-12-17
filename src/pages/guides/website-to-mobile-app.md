@@ -37,4 +37,4 @@ Include the provider's reply when you ask for an estimate. If the provider offer
 
 The same distinction comes up in education. In a DartWay agency project, a learner bought a course on an external platform and opened lessons in the app. A refund had to remove access as well. Both events were part of the mobile scope even though neither appeared in the screen mockup. [Course app case study](/work/nda-courses/)
 
-**What to send for an estimate:** the current mobile URL, one customer journey, the devices and stores you need, and who controls the site and API. Name the one outcome you need to test on a real phone.
+**What to send for an estimate:** the current mobile URL, one customer journey, the devices and stores you need, and who controls the site and API. Name the one outcome you need to test on a real phone. [How to get a project estimate](/guides/fixed-price-app-brief/)
