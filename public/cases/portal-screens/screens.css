@@ -1,0 +1,40 @@
+* { box-sizing:border-box }
+body { margin:0; width:375px; height:812px; overflow:hidden; padding:30px 18px 0; background:#030336; color:#fcfcff; font:15px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif }
+h1,h2,h3,p { margin:0 }
+h1,h2 { font:700 28px/1.14 Georgia,serif; letter-spacing:-.8px }
+h1 { margin:5px 0 19px }
+h2 { font-size:25px; margin:5px 0 8px }
+h3 { font-size:17px; line-height:1.23; margin:4px 0 5px }
+p { color:#c3c7e8 }
+small, section { display:block; text-transform:uppercase; letter-spacing:1.1px; font-weight:650; color:#969fdf; font-size:11px }
+section { margin:25px 2px 9px }
+article,header { padding:17px; border-radius:21px; margin:0 0 10px; background:#0b0d49; box-shadow:inset 0 0 0 1px #30347e }
+header { background:linear-gradient(130deg,#2636bc,#6736ae 68%,#a55297); box-shadow:none; position:relative; overflow:hidden }
+header small, header p { color:#e9eaff }
+.moon { padding:24px 0 22px 17px; min-height:152px; background:radial-gradient(circle at 82% 32%,#726ab5,transparent 42%),linear-gradient(130deg,#2b3ba9,#281361) }
+.moon:after { position:absolute; content:''; background:url(moon.png) center/cover; width:185px; height:185px; right:-23px; top:-18px }
+.moon h2 { font-size:29px; width:185px }
+.row { display:flex; align-items:flex-start; gap:13px }
+.row small { color:#ff9bcb }
+.icon { width:47px; height:47px; flex:none; border-radius:50%; background:#302259; color:#ff99d1; display:grid; place-items:center; font:700 24px Georgia }
+.warm { background:linear-gradient(124deg,#45204b,#893746); box-shadow:inset 0 0 0 1px #ae4a70 }
+.warm p { color:#fff }
+.days,.tags { display:flex; gap:6px; margin-top:12px }
+.days b,.tags b { padding:6px 12px; border:1px solid #43489a; background:#151751; border-radius:30px; font-size:13px }
+.days b { display:grid; place-items:center; width:33px; height:33px; padding:0 }
+.days b.on,.tags b.on,.button { background:linear-gradient(110deg,#3257ff,#499eff); border-color:transparent }
+.button { margin-top:21px; border-radius:16px; padding:15px; font-weight:700; text-align:center }
+.grid { display:grid; grid-template-columns:repeat(7,1fr); gap:5px; text-align:center; align-items:center; font-weight:600; margin-top:10px }
+.grid span { aspect-ratio:1; display:grid; place-items:center; border-radius:50% }
+.grid .best { background:#293684; color:#a0deff }
+.grid .sel { background:#476dff; box-shadow:0 0 15px #4e7eff80 }
+nav { display:flex; justify-content:space-around; position:fixed; background:#05063b; bottom:0; left:0; right:0; height:78px; padding:11px 0; border-top:1px solid #292c70; text-align:center; color:#969fce; font-size:11px }
+nav i { font:24px/1.25 Georgia; display:block }
+nav .on { color:#93d8ff }
+
+body:has(nav) { padding-top:25px }
+body:has(nav) h1 { margin-bottom:14px }
+body:has(nav) article, body:has(nav) header { padding:14px }
+body:has(nav) section { margin-top:17px }
+body:has(nav) .days { margin-top:7px }
+body:has(nav) .days b { width:29px; height:29px }

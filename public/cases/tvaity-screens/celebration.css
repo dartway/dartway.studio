@@ -1,0 +1,15 @@
+/* Quiz goal and completed savings goal. */
+.moment { background:#fff; text-align:center; padding:0 24px; display:grid; align-items:center; font-size:14px; line-height:1.4 }
+.moment h1, .goal h1 { font-size:24px; font-weight:600; line-height:1.25; letter-spacing:-.6px; margin-top:16px }
+.moment p { color:var(--muted); margin:10px 0 24px }
+.mascot { width:300px; height:300px; object-fit:contain; display:block; margin:auto }
+.moment footer { position:absolute; left:24px; right:24px; bottom:30px }
+.moment .btn { font-size:16px; padding:15px }
+.moment .btn.secondary { background:white; border:1px solid var(--bg); color:var(--ink) }
+.saved { padding:16px 12px; border-radius:16px; background:#eaf8f2; text-align:left; font-size:16px; font-weight:500 }
+.saved b { display:block; color:var(--green); font-size:20px; font-weight:600; margin-top:8px }
+.goal .target { display:block; margin:0 auto 32px; width:250px; height:250px }
+.goal h2 { font-size:22px; font-weight:600; border-top:1px solid var(--bg); padding-top:16px; margin-top:30px }
+.goal .muted { font-size:14px; color:var(--muted); line-height:1.4; margin-top:8px }
+.goal .gp span { background:var(--yellow); padding:4px 8px; border-radius:8px; font-size:13px }
+.moment.result main { transform:translateY(-42px) }

@@ -2,65 +2,103 @@
 import SiteLayout from './SiteLayout.astro';
 import WorkGrid from './WorkGrid.astro';
 import Contact from './Contact.astro';
-import FactoryLine from './FactoryLine.astro';
-import SplitRoles from './SplitRoles.astro';
-import Segments from './Segments.astro';
-import NotVibe from './NotVibe.astro';
+import Replica from './Replica.astro';
+import { studioWeek as week } from '../data/studioWeek';
+import '../styles/home.css';
+
 const { t } = Astro.props;
-const prefix = t.lang === 'ru' ? '/ru' : '';
+const ru = t.lang === 'ru';
+const prefix = ru ? '/ru' : '';
+const locale = ru ? 'ru-RU' : 'en-US';
+const period = new Intl.DateTimeFormat(locale, {
+  month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'
+}).formatRange(new Date(week.from), new Date(week.through));
+const services = [
+  { id: 'new-app', link: '#contact', preset: { for: 1 } },
+  { id: 'support', link: prefix + '/support/' },
+  { id: 'partners', link: prefix + '/agencies/' },
+];
 ---
 <SiteLayout lang={t.lang} title={t.title} description={t.description}>
-  <section class="hero delivery-hero lean">
-    <p class="eyebrow">{t.hero.eyebrow}</p>
-    <h1>{t.hero.title}</h1>
-    <p class="lead">{t.hero.lead}</p>
-    <ul class="guarantees">{t.hero.guarantees.map((g: string) => <li>{g}</li>)}</ul>
-    <div class="actions">
-      <a class="btn" href="#contact" data-cta="hero-contact">{t.hero.primary}</a>
-      <a class="more" href={`${prefix}/work/`} data-cta="hero-work">{t.hero.secondary}</a>
-    </div>
-  </section>
-
-  <FactoryLine f={t.factory} />
-
-  <section class="wrap work-section">
-    <div class="section-heading">
-      <div>
-        <h2>{t.work.title}</h2>
-      </div>
-      <a class="more" href={`${prefix}/work/`}>{t.work.all}</a>
-    </div>
-    <WorkGrid lang={t.lang} slider />
-  </section>
-
-  <NotVibe p={t.pillars} />
-
-  <Segments s={t.segments} />
-
-  <SplitRoles lang={t.lang} />
-
-  <section class="wrap founder">
-      <img class="founder-photo" src="/img/founder.jpg" alt={t.founder.name} width="360" height="360" loading="lazy" decoding="async" />
-      <div>
-        <p class="eyebrow">{t.founder.eyebrow}</p>
-        <h2>{t.founder.name}</h2>
-        <p class="founder-role">{t.founder.role}</p>
-        {t.founder.text.map((line: string) => <p>{line}</p>)}
-        <div class="founder-links">
-          {t.founder.links.map((l: { label: string; href: string }) => <a class="more" href={l.href} data-cta="founder-link">{l.label}</a>)}
+  <section class="hero studio-hero">
+    <div class="wrap">
+      <div class="pitch">
+        <div class="pitch-copy">
+          <p class="eyebrow">{t.hero.eyebrow}</p>
+          <h1>{t.hero.title} <span>{t.hero.accent}</span></h1>
+          <p class="lead">{t.hero.lead}</p>
+          <div class="actions">
+            <a class="btn" href="#contact" data-cta="hero-contact">{t.hero.primary}</a>
+            <a class="more" href="#work" data-cta="hero-work">{t.hero.secondary}</a>
+          </div>
+        </div>
+        <div class="devices" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="device back"><Replica screen="courses-lesson" lang={t.lang} decorative /></div>
+          <div class="device front"><Replica screen="u90-today" lang={t.lang} decorative /></div>
         </div>
       </div>
+      <dl class="figures">
+        <div><dt>{t.stats.managed}</dt><dd>{week.managed}</dd></div>
+        <div><dt>{t.stats.live}</dt><dd>{week.live}</dd></div>
+        <div><dt>{t.stats.active}<small>{period} · {t.stats.note.replace('{n}', week.products)}</small></dt><dd>{week.active.toLocaleString(locale)}</dd></div>
+      </dl>
+    </div>
   </section>
 
-  <section class="wrap faq" id="faq">
-      <p class="eyebrow">{t.faq.eyebrow}</p>
-      <h2>{t.faq.title}</h2>
-      <div class="faq-list">
-        {t.faq.items.map((item: { q: string; a: string }) => (
-          <details data-cta="faq"><summary>{item.q}</summary><p>{item.a}</p></details>
-        ))}
+  <section class="wrap selected" id="work">
+    <div class="section-heading">
+      <h2>{t.work.title}</h2>
+      <a class="more" href={prefix + '/work/'}>{t.work.all}</a>
+    </div>
+    <WorkGrid lang={t.lang} slider names={t.work.names} />
+    <div class="strengths">
+      {t.benefits.map(([title, text]: string[]) => (
+        <div><h3>{title}</h3><p>{text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap offers" id="for">
+    <h2>{t.services.title}</h2>
+    {services.map(({ id, link, preset }, i) => {
+      const [title, text, action] = t.services.items[i];
+      return <article id={id}>
+        <h3>{title}</h3><p>{text}</p>
+        <a class="more" href={link} data-brief-preset={JSON.stringify(preset)} data-cta={'home-' + id}>{action}</a>
+      </article>;
+    })}
+  </section>
+
+  <section id="factory" class="wrap process">
+    <p class="eyebrow">{t.hero.eyebrow}</p>
+    <h2>{t.process.title}</h2>
+    <div class="strengths">
+      {t.process.items.map(([title, text]: string[], i: number) => (
+        <div><span aria-hidden="true">0{i+1}</span><h3>{title}</h3><p>{text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap founder">
+    <img class="founder-photo" src="/img/founder.jpg" alt={t.founder.name} width="360" height="360" loading="lazy" decoding="async" />
+    <div>
+      <p class="eyebrow">{t.founder.eyebrow}</p>
+      <h2>{t.founder.name}</h2>
+      <p class="founder-role">{t.founder.role}</p>
+      {t.founder.text.map((line: string) => <p>{line}</p>)}
+      <div class="founder-links">
+        {t.founder.links.map((l: { label: string; href: string }) => <a class="more" href={l.href} data-cta="founder-link">{l.label}</a>)}
       </div>
+    </div>
   </section>
-
-  <Contact lang={t.lang} />
+  <section class="wrap faq" id="faq">
+    <h2>{t.faq.title}</h2>
+    <div class="faq-list">
+      {t.faq.items.map((item: { q: string; a: string }) => (
+        <details data-cta="faq"><summary>{item.q}</summary><p>{item.a}</p></details>
+      ))}
+    </div>
+  </section>
+  <Contact lang={t.lang} home />
 </SiteLayout>

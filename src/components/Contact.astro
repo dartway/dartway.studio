@@ -1,7 +1,7 @@
 ---
 // Price request builder: four taps write the message for the visitor, with the day the price is due.
 // Nothing is sent from the page: the buttons open the visitor's email or Telegram with the text ready.
-const { lang = 'en' } = Astro.props;
+const { lang = 'en', home = false } = Astro.props;
 const ru = lang === 'ru';
 const EMAIL = 'evgenii@dartway.studio';
 const TG = 'https://t.me/eu_novikov';
@@ -69,7 +69,18 @@ const t = ru
       sign: '(name, company)',
       none: '—',
     };
-const cfg = { ru, email: EMAIL, t };
+const support = ru ? {
+  ask: 'Хотим передать приложение на поддержку и обсудить доработки.',
+  link: 'Ссылка на приложение',
+  subject: 'Поддержка приложения',
+  hint: 'Пришлите ссылку и опишите, что нужно исправить или добавить. После знакомства с проектом предложу план поддержки.',
+} : {
+  ask: 'We’d like help maintaining and improving an existing app.',
+  link: 'Link to the app',
+  subject: 'App support',
+  hint: 'Share the app link and what you’d like to fix or add. I’ll review the project and suggest a support plan.',
+};
+const cfg = { ru, email: EMAIL, t, home, support };
 ---
 <section class="brief" id="contact" aria-labelledby="brief-title">
   <div class="wrap brief-grid">
@@ -95,7 +106,7 @@ const cfg = { ru, email: EMAIL, t };
       ))}
       <p class="brief-existing" hidden>{t.existing}</p>
       <label class="brief-link">
-        <span>{t.link} <em>{t.linkHint}</em></span>
+        <span><span data-link-label>{t.link}</span> <em>{t.linkHint}</em></span>
         <input type="url" inputmode="url" placeholder="figma.com/…" autocomplete="off" />
       </label>
       <div class="brief-preview">
@@ -115,7 +126,7 @@ const cfg = { ru, email: EMAIL, t };
   (() => {
     const root = document.getElementById('contact');
     if (!root) return;
-    const { t, ru, email } = cfg;
+    const { t, ru, email, home, support } = cfg;
     const state = { have: [], platforms: [], size: [], for: [] };
     const link = root.querySelector('.brief-link input');
     const pre = root.querySelector('[data-preview]');
@@ -133,20 +144,22 @@ const cfg = { ru, email: EMAIL, t };
       : `by ${due.toLocaleDateString('en-GB', { weekday: 'long' })}, ${date}`;
     document.querySelectorAll('[data-due]').forEach((el) => { el.textContent = dueText; });
 
+    const forSupport = () => home && state.have.includes(t.groups[0].opts[3]);
     function text() {
       const L = t.labels;
       const v = (k) => (state[k].length ? state[k].join(', ') : t.none);
       return [
-        t.hello, '', t.ask, '',
+        t.hello, '', forSupport() ? support.ask : t.ask, '',
         `${L.have}: ${v('have')}`,
         `${L.platforms}: ${v('platforms')}`,
         `${L.size}: ${v('size')}`,
         `${L.for}: ${v('for')}`,
-        `${L.link}: ${link.value.trim() || t.none}`,
+        `${forSupport() ? support.link : L.link}: ${link.value.trim() || t.none}`,
         '', t.about, '', '', t.sign,
       ].join('\n');
     }
     function subject() {
+      if (forSupport()) return support.subject;
       const bits = [state.have[0], state.platforms.join('/')].filter(Boolean);
       return bits.length ? `${t.subject}: ${bits.join(', ')}` : t.subject;
     }
@@ -155,6 +168,11 @@ const cfg = { ru, email: EMAIL, t };
       pre.textContent = body;
       send.href = `mailto:${email}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(body)}`;
       existing.hidden = !state.have.includes(t.groups[0].opts[3]);
+      if (home) {
+        existing.textContent = support.hint;
+        root.querySelector('[data-link-label]').textContent = forSupport() ? support.link : t.link;
+        link.placeholder = forSupport() ? 'https://…' : 'figma.com/…';
+      }
       // Guide: light up the first question still open; when all four are answered, the send button.
       const open = [...root.querySelectorAll('.brief-q')].find((fs) => !state[fs.dataset.key].length);
       root.querySelectorAll('.brief-q').forEach((fs) => fs.classList.toggle('is-next', fs === open));
@@ -190,7 +208,10 @@ const cfg = { ru, email: EMAIL, t };
           const chip = root.querySelectorAll(`.brief-q[data-key="${key}"] .brief-chip`)[i];
           if (chip) chip.click();
         });
-        goToCard();
+        const card = root.querySelector('.brief-card');
+        card.scrollIntoView({ block: 'start' });
+        card.classList.add('arrived');
+        card.addEventListener('animationend', () => card.classList.remove('arrived'), { once: true });
         const next = root.querySelector('.brief-q.is-next .brief-chip');
         if (next) setTimeout(() => next.focus({ preventScroll: true }), 600);
       });

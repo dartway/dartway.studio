@@ -1,0 +1,38 @@
+* { box-sizing:border-box }
+body { margin:0; width:375px; height:812px; overflow:hidden; padding:27px 16px 0; background:#f8f8f7; color:#171718; font:15px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif }
+h1,h2,h3,p { margin:0 }
+header,.flex,.tabs,.week,footer { display:flex; align-items:center; justify-content:space-between }
+header { color:#103f38; padding:0 5px 16px; border-bottom:1px solid #dededb; font-size:18px; font-weight:750 }
+header i { font:22px/1 Arial }
+h1 { margin:20px 0 15px; font-size:25px; line-height:1.17; letter-spacing:-.8px }
+h2 { font-size:20px; line-height:1.2; letter-spacing:-.4px; margin:12px 0 6px }
+h3 { font-size:16px; margin:10px 0 }
+p { color:#565652 }
+small { font-size:13px; color:#686762 }
+article { border:1px solid #dededb; border-radius:17px; padding:15px; margin-top:14px; background:#fff }
+.banner { position:relative; overflow:hidden; background:linear-gradient(130deg,#103f38,#0e5149 70%,#417666); color:white; border-radius:12px; height:155px; padding:21px 15px; isolation:isolate; margin-bottom:13px }
+.banner b { font:500 27px/1.05 Georgia,serif; display:block; max-width:170px; margin-top:19px }
+.banner span { font-weight:600; text-transform:uppercase; color:#efd8ba; letter-spacing:1.4px; font-size:10px }
+.banner svg { position:absolute; z-index:-1; inset:auto 0 0 auto }
+.course { background:linear-gradient(125deg,#322d25,#796448); height:183px; padding-top:28px }
+.course b { font-size:30px }
+.week { text-align:center; margin:14px 0 }
+.week div { width:40px; border-radius:12px; padding:6px 0; font-weight:700; font-size:17px }
+.week small { display:block; color:inherit; font-size:12px; font-weight:500 }
+.week .chosen,.tabs .chosen { background:#133f39; color:white; border-color:transparent }
+.tabs { justify-content:flex-start; gap:9px }
+.tabs b,.pill { padding:6px 13px; border:1px solid #dededb; border-radius:19px; font-size:14px }
+.pill { padding:4px 10px; font-size:12px; font-weight:600; border:none; background:#edf5f0; color:#28513c }
+footer { gap:8px; margin-top:14px }
+footer b,.button { flex:1; border-radius:11px; text-align:center; padding:12px 6px; background:#d2af86; font-weight:650 }
+footer b:first-child { background:#3f7659; color:white }
+.actions { display:flex; justify-content:space-around; margin:18px 0 6px; font-size:13px; font-weight:600; text-align:center }
+.actions i,.lesson i { display:grid; place-items:center; margin:0 auto 6px; width:44px; height:44px; border-radius:50%; background:#f1f1ed; color:#103f38; font:22px Arial }
+.button { margin:15px 0 0 }
+.track { height:7px; margin:12px 0; background:#ecebe8; border-radius:10px }
+.track:before { content:''; display:block; width:40%; height:100%; background:#3f7659; border-radius:10px }
+.lesson { display:flex; gap:13px; align-items:center; padding:14px 0; border-bottom:1px solid #e4e3e0 }
+.lesson i { width:35px; height:35px; margin:0; font-size:17px; background:#edf5f0; color:#28513c }
+.lesson:last-child { border:0 }
+.lesson:last-child i { color:#171718; background:#efddc7 }
+.lesson b { display:block }

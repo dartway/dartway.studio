@@ -7,7 +7,7 @@ const { project, lang = 'en' } = Astro.props;
 const ru = lang === 'ru';
 const content = project.locales[lang];
 const prefix = ru ? '/ru' : '';
-const live = ['Published', 'В магазинах'].includes(content.status);
+const live = project.live;
 const idx = caseStudies.findIndex((p) => p.slug === project.slug);
 const next = caseStudies[(idx + 1) % caseStudies.length];
 const nextContent = next.locales[lang as 'en' | 'ru'];
@@ -90,6 +90,11 @@ const sections = [
       <aside class="case-facts">
         <h2>{ru ? 'В проекте' : 'Inside the project'}</h2>
         <ul>{content.features.map((feature: string) => <li>{feature}</li>)}</ul>
+        {['tvaity', 'moy-kapital'].includes(project.slug) && (
+          <div class="actions"><a class="more" href={prefix + '/support/'} data-cta="case-support">
+            {ru ? 'Условия поддержки' : 'App maintenance'}
+          </a></div>
+        )}
       </aside>
     </div>
 

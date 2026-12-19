@@ -1,0 +1,93 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import Replica from './Replica.astro';
+import WorkGrid from './WorkGrid.astro';
+import { support } from '../i18n/support';
+import '../styles/home.css';
+
+interface Props { lang: 'en' | 'ru' }
+const { lang } = Astro.props;
+const t = support[lang];
+const email = 'evgenii@dartway.studio';
+const mailto = 'mailto:' + email + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.message);
+---
+<SiteLayout lang={lang} title={t.title} description={t.description} image={'/og-support-' + lang + '.png'} contactLabel={t.discuss}>
+  <section class="hero studio-hero">
+    <div class="wrap">
+      <div class="pitch">
+        <div class="pitch-copy">
+          <p class="eyebrow">{t.eyebrow}</p>
+          <h1>{t.heading} <span>{t.price}</span></h1>
+          <p class="lead">{t.lead}</p>
+          <div class="actions">
+            <a class="btn" href="#contact" data-cta="support-contact">{t.discuss}</a>
+            <a class="more" href="#included" data-cta="support-included">{t.details}</a>
+          </div>
+        </div>
+        <div class="devices" aria-hidden="true">
+          <div class="orbit"></div>
+          <div class="device back"><Replica screen="tvaity-rating" lang={lang} decorative /></div>
+          <div class="device front"><Replica screen="capital-calendar" lang={lang} decorative /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap scope" id="included">
+    <h2>{t.included}</h2>
+    <div class="coverage">
+      {t.services.map(([title, text]) => <div><h3>{title}</h3><p>{text}</p></div>)}
+    </div>
+  </section>
+
+  <section class="wrap changes">
+    <h2>{t.extra}</h2>
+    <p>{t.terms}</p>
+    <table>
+      <thead><tr>{t.columns.map(column => <th scope="col">{column}</th>)}</tr></thead>
+      <tbody>{t.examples.map(pair => <tr>{pair.map(item => <td>{item}</td>)}</tr>)}</tbody>
+    </table>
+  </section>
+
+  <section class="wrap selected">
+    <h2>{t.work}</h2>
+    <WorkGrid lang={lang} only={Object.keys(t.names)} names={t.names} />
+  </section>
+
+  <section class="handover" id="contact">
+    <div class="wrap">
+      <img src="/img/founder.jpg" width="196" height="196" alt={t.eyebrow} loading="lazy" />
+      <div>
+        <h2>{t.contact}</h2>
+        <p>{t.intro}</p>
+        <p>{t.next}</p>
+        <div class="actions">
+          <a class="btn" href="https://t.me/eu_novikov" data-cta="support-telegram">{t.telegram}</a>
+          <a class="more" href={mailto} data-cta="support-email">{email}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+<style>
+  section.scope { padding-top: 3.3rem }
+  .coverage { display:grid; grid-template-columns:1fr 1fr; gap:2rem 3rem; margin-top:2.25rem }
+  .coverage div { padding-left:1.25rem; border-left:2px solid var(--accent) }
+  .coverage p { margin:0 }
+  .changes p, .handover p { max-width:42em; font-size:1.1rem }
+  table { width:100%; table-layout:fixed; border-collapse:collapse; margin-top:2rem; text-align:left }
+  th,td { padding:1rem 1rem 1rem 0; border-bottom:1px solid var(--line); line-height:1.4; vertical-align:top }
+  th { color:var(--accent); font-size:1.1rem }
+  td:last-child,th:last-child { padding-right:0; padding-left:.8rem }
+  .handover { padding:var(--sy) 0; background:#121214 }
+  .handover .wrap { display:flex; gap:clamp(2rem,6vw,6rem); align-items:center }
+  .handover img { border-radius:50%; object-fit:cover }
+  @media(max-width:760px) {
+    section.scope { padding-top:2.25rem }
+    .coverage { grid-template-columns:1fr; gap:1.5rem; margin-top:1.5rem }
+    .changes p,.handover p,th { font-size:1rem }
+    td { font-size:.95rem; padding-right:.4rem }
+    .handover .wrap { display:block }
+    .handover img { width:84px; height:84px; margin-bottom:1rem }
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-const { lang = 'en', title, description, image: pageImage, pageType = 'website', translated = true } = Astro.props;
+const { lang = 'en', title, description, image: pageImage, pageType = 'website', translated = true, contactLabel } = Astro.props;
 const ru = lang === 'ru';
 const image = pageImage ?? (ru ? '/og-ru.png' : '/og-en.png');
 const prefix = ru ? '/ru' : '';
@@ -52,19 +52,20 @@ const email = 'mailto:evgenii@dartway.studio';
         <a class="brand" href={`${prefix}/`}><img src="/img/dartway-cube.svg" alt="" width="32" height="36" /><span>DartWay</span></a>
         <nav class="nav" aria-label={ru ? 'Навигация' : 'Navigation'}>
           <a href={`${prefix}/work/`}>{ru ? 'Проекты' : 'Our work'}</a>
-          <a href={`${prefix}/#for`}>{ru ? 'Для кого' : "Who it's for"}</a>
+          <a href={prefix + '/support/'} data-cta="nav-support">{ru ? 'Поддержка' : 'App support'}</a>
+          <a href={prefix + '/agencies/'}>{ru ? 'Агентствам' : 'For agencies'}</a>
           <a href={`${prefix}/#factory`}>{ru ? 'Как устроено' : 'How it works'}</a>
           <a href={`${prefix}/#faq`}>FAQ</a>
         </nav>
         <div class="top-actions">
           <slot name="header-actions" />
           {translated && <a class="lang" href={switchHref} data-lang={ru ? 'en' : 'ru'} data-cta="lang" aria-label={ru ? 'English version' : 'Русская версия'}>{ru ? 'EN' : 'RU'}</a>}
-          <a class="btn btn-small" href={`${prefix}/#contact`} data-to-contact data-cta="nav-price">{ru ? 'Получить цену' : 'Get a price'}</a>
+          <a class="btn btn-small" href={contactLabel ? '#contact' : prefix + '/#contact'} data-to-contact data-cta="nav-price">{contactLabel ?? (ru ? 'Получить цену' : 'Get a price')}</a>
         </div>
       </div>
     </header>
     <main id="main"><slot /></main>
-    <a class="float-cta" href={`${prefix}/#contact`} data-to-contact data-float-cta data-cta="float-price" aria-hidden="true" tabindex="-1">{ru ? 'Получить цену' : 'Get a price'}</a>
+    <a class="float-cta" href={contactLabel ? '#contact' : prefix + '/#contact'} data-to-contact data-float-cta data-cta="float-price" aria-hidden="true" tabindex="-1">{contactLabel ?? (ru ? 'Получить цену' : 'Get a price')}</a>
     <script is:inline>
       (() => {
         // The request is one click away from anywhere: same page if it has the builder, else the home page's.
@@ -85,6 +86,8 @@ const email = 'mailto:evgenii@dartway.studio';
       <a href={email} data-cta="footer-email">Email</a>
       <a href="https://t.me/eu_novikov" data-cta="footer-telegram">Telegram</a>
       <a href={`${prefix}/work/`}>{ru ? 'Все проекты' : 'All projects'}</a>
+      <a href={prefix + '/support/'} data-cta="footer-support">{ru ? 'Поддержка' : 'App support'}</a>
+      <a href={prefix + '/agencies/'}>{ru ? 'Агентствам' : 'For agencies'}</a>
       <a href={`${prefix}/guides/`}>{ru ? 'Руководства' : 'Guides'}</a>
       <a href="https://dartway.dev" data-cta="footer-framework">{ru ? 'Наш фреймворк' : 'Our framework'}</a>
     </footer>

@@ -1,7 +1,7 @@
 ---
 import { caseStudies } from '../data/caseStudies';
 import Replica from './Replica.astro';
-const { lang = 'en', limit, slider = false, only } = Astro.props;
+const { lang = 'en', limit, slider = false, only, names } = Astro.props;
 const ru = lang === 'ru';
 const prefix = lang === 'ru' ? '/ru' : '';
 const picked = only ? caseStudies.filter((c) => only.includes(c.slug)) : caseStudies;
@@ -27,13 +27,13 @@ const projects = limit ? picked.slice(0, limit) : picked;
       style={`--case-accent:${project.accent || '#ffb000'}`}
       data-cta={`case-${project.slug}`}
     >
-      <div class="work-head">
+      {!names && <div class="work-head">
         <div class="work-meta">
           <span>{content.category}</span>
-          <span class:list={['work-status', ['Published', 'В магазинах'].includes(content.status) ? 'st-live' : 'st-soon']}>{content.status}</span>
+          <span class:list={['work-status', project.live ? 'st-live' : 'st-soon']}>{content.status}</span>
         </div>
         <h3>{content.title}<span aria-hidden="true">↗</span></h3>
-      </div>
+      </div>}
       <div class:list={['work-cover', { 'has-image': !!visual && !screens.length, 'has-screens': screens.length > 0 }]}>
         {screens.length > 0 ? (
           <div class="work-screens">{screens.map((v) => <Replica screen={v.screen} lang={lang} decorative />)}</div>
@@ -47,13 +47,13 @@ const projects = limit ? picked.slice(0, limit) : picked;
           </div>
         )}
       </div>
-      <div class="work-copy">
+      {names ? <h3 class="project-caption">{names[project.slug] ?? content.title}<span aria-hidden="true">↗</span></h3> : <div class="work-copy">
         <p>{content.summary}</p>
         <span class="read-case">
           {lang === 'ru' ? 'История проекта' : 'Explore the project'}
           <span aria-hidden="true">→</span>
         </span>
-      </div>
+      </div>}
     </a>;
   })}
 </div>

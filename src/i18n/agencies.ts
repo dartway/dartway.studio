@@ -2,15 +2,15 @@
 // Facts only: the same promises as the home page, no partner discounts (terms not set).
 export const agencies = {
   en: {
-    title: 'DartWay for agencies — a dark factory behind your brand',
+    title: 'DartWay for agencies — white-label app development',
     description: 'Sell app development under your brand. AI agents build to your designer’s mockup; you keep the client and the margin.',
     hero: {
       eyebrow: 'For agencies',
-      title: 'A dark factory behind your agency',
-      lead: 'You sell the app and keep the client and the margin. AI agents on our line build it to your designer’s mockup, under your brand.',
-      guarantees: ['White label', 'Fixed price in one business day', 'Pixel Perfect to your mockup', 'Code in your repository'],
+      title: 'App development under your brand',
+      lead: 'You manage the client relationship and set your price. I use AI agents to build the app and take responsibility for testing and release.',
+      guarantees: ['White label', 'Fixed price in one business day', 'Design checks', 'Code in your repository'],
       primary: 'Price a client project',
-      secondary: 'How the line works',
+      secondary: 'How it works',
     },
     gains: {
       eyebrow: 'What changes for the agency',
@@ -18,7 +18,7 @@ export const agencies = {
       items: [
         { h: 'Answer the client while they are warm', p: 'Send the design and get the scope, a fixed price and the timeline by the next business day. No week of estimates before you can quote.' },
         { h: 'Know your cost before you quote', p: 'Our price is fixed for the agreed scope. You add your margin. Anything beyond the scope is priced before work starts.' },
-        { h: 'Changes don’t become a new budget', p: 'Client feedback turns into a change the same day, not a ticket for the next sprint.' },
+        { h: 'Review changes before committing', p: 'I flag any change that affects the price or timeline before starting work.' },
         { h: 'The client stays yours', p: 'White label. We don’t contact your client. You show the test builds and the release as your own work.' },
       ],
     },
@@ -30,7 +30,7 @@ export const agencies = {
       rows: [
         { topic: 'Estimate', vibe: 'Calls and a range', ours: 'Scope, fixed price and timeline in one business day' },
         { topic: 'Design', vibe: 'Close enough, your designer files the bugs', ours: 'Every screen compared with the mockup before you see it' },
-        { topic: 'Client changes', vibe: 'Next sprint and a new estimate', ours: 'Same day; anything beyond the scope priced before work' },
+        { topic: 'Client changes', vibe: 'Next sprint and a new estimate', ours: 'Price and timing agreed before extra work starts' },
         { topic: 'Progress', vibe: 'Status calls', ours: 'A test build to show your client from the first week' },
         { topic: 'Quality', vibe: 'Depends on who is on the team', ours: 'Code review and tests on every task, a senior signs off every release' },
         { topic: 'Handover', vibe: 'Their code, their habits', ours: 'An open framework in your repository: any Flutter developer can continue' },
@@ -74,7 +74,7 @@ export const agencies = {
         { q: 'Will you talk to our client?', a: 'Only if you ask, and then as part of your team. By default everything goes through you.' },
         { q: 'Will our client know about you?', a: 'No, unless you tell them. We are not named in the app, the builds or the store listing.' },
         { q: 'How do we price it for the client?', a: 'You get our fixed price for the agreed scope and set your own on top. We never quote your client.' },
-        { q: 'The client changed the design mid-project.', a: 'Send the new mockup. Small changes go in the same day; anything beyond the scope is priced before work starts.' },
+        { q: 'The client changed the design mid-project.', a: 'Send the new design. I’ll confirm which changes the estimate covers and quote the rest before starting work.' },
         { q: 'Our designer works in Figma. Is that enough?', a: 'Yes. A Figma mockup is the usual start. Your designer accepts the screens against it.' },
         { q: 'We already have a contractor.', a: 'Keep them. Give us one stage of the next project and compare the result, the time and the price.' },
         { q: 'What do you build on?', a: 'Flutter for iOS, Android and web, with a Dart backend on our open-source DartWay framework. One codebase any Flutter developer can pick up.' },
@@ -82,15 +82,15 @@ export const agencies = {
     },
   },
   ru: {
-    title: 'DartWay для агентств — тёмная фабрика под вашим брендом',
+    title: 'DartWay для агентств — разработка приложений под вашим брендом',
     description: 'Продавайте разработку приложений под своим брендом. ИИ-агенты собирают по макету вашего дизайнера; клиент и маржа остаются у вас.',
     hero: {
       eyebrow: 'Для агентств',
-      title: 'Тёмная фабрика за вашим агентством',
-      lead: 'Вы продаёте приложение, клиент и маржа остаются у вас. ИИ-агенты на нашей линии собирают его по макету вашего дизайнера — под вашим брендом.',
-      guarantees: ['White label', 'Фиксированная цена за рабочий день', 'Pixel Perfect по вашему макету', 'Код в вашем репозитории'],
+      title: 'Разработка приложений под вашим брендом',
+      lead: 'Вы ведёте клиента и назначаете свою цену. Я разрабатываю приложение с помощью ИИ-агентов, отвечаю за проверку и выпуск.',
+      guarantees: ['White label', 'Фиксированная цена за рабочий день', 'Сверка с вашим дизайном', 'Код в вашем репозитории'],
       primary: 'Посчитать проект клиента',
-      secondary: 'Как устроена линия',
+      secondary: 'Как это работает',
     },
     gains: {
       eyebrow: 'Что меняется для агентства',
@@ -98,7 +98,7 @@ export const agencies = {
       items: [
         { h: 'Отвечаете клиенту, пока он тёплый', p: 'Присылаете макет — на следующий рабочий день объём, фиксированная цена и срок. Без недели оценок до первого предложения.' },
         { h: 'Знаете себестоимость до предложения', p: 'Наша цена фиксирована на согласованный объём. Свою маржу ставите сверху. Всё сверх объёма считаем до начала работы.' },
-        { h: 'Правки не становятся новым бюджетом', p: 'Замечание клиента становится правкой в тот же день, а не задачей на следующий спринт.' },
+        { h: 'Контролируете стоимость изменений', p: 'Если просьба клиента влияет на смету или срок, я предупрежу вас до начала работ.' },
         { h: 'Клиент остаётся вашим', p: 'White label. Мы не выходим на вашего клиента. Тестовые сборки и релиз вы показываете как свою работу.' },
       ],
     },
@@ -110,7 +110,7 @@ export const agencies = {
       rows: [
         { topic: 'Оценка', vibe: 'Созвоны и вилка', ours: 'Объём, фиксированная цена и срок за рабочий день' },
         { topic: 'Дизайн', vibe: 'Примерно похоже, баги заводит ваш дизайнер', ours: 'Каждый экран сверен с макетом до того, как вы его увидите' },
-        { topic: 'Правки клиента', vibe: 'В следующий спринт и с новой оценкой', ours: 'В тот же день; сверх объёма — с ценой до начала работы' },
+        { topic: 'Правки клиента', vibe: 'В следующий спринт и с новой оценкой', ours: 'Цена и сроки дополнительных работ известны заранее' },
         { topic: 'Ход работы', vibe: 'Созвоны по статусу', ours: 'Тестовая сборка для клиента с первой недели' },
         { topic: 'Качество', vibe: 'Зависит от того, кто в команде', ours: 'Ревью кода и тесты на каждой задаче, каждый релиз подписывает сеньор' },
         { topic: 'Передача', vibe: 'Их код, их привычки', ours: 'Открытый фреймворк в вашем репозитории: продолжит любой Flutter-разработчик' },
@@ -154,7 +154,7 @@ export const agencies = {
         { q: 'Вы будете общаться с нашим клиентом?', a: 'Только если попросите, и тогда — как часть вашей команды. По умолчанию всё идёт через вас.' },
         { q: 'Клиент узнает о вас?', a: 'Нет, если вы сами не скажете. Нас нет ни в приложении, ни в сборках, ни в карточке магазина.' },
         { q: 'Как нам ставить цену клиенту?', a: 'Вы получаете нашу фиксированную цену на согласованный объём и ставите свою сверху. Вашему клиенту мы цену не называем.' },
-        { q: 'Клиент поменял дизайн посреди проекта.', a: 'Пришлите новый макет. Небольшие правки — в тот же день, всё сверх объёма считаем до начала работы.' },
+        { q: 'Клиент поменял дизайн посреди проекта.', a: 'Пришлите новый макет. Покажу, какие изменения входят в смету, а остальные оценю до начала работ.' },
         { q: 'Наш дизайнер работает в Figma. Этого достаточно?', a: 'Да. Макет в Figma — обычный старт. Ваш дизайнер принимает экраны по нему.' },
         { q: 'У нас уже есть подрядчик.', a: 'Оставьте его. Дайте нам один этап следующего проекта и сравните результат, срок и цену.' },
         { q: 'На чём вы собираете?', a: 'Flutter для iOS, Android и веба, сервер на Dart на нашем открытом фреймворке DartWay. Одна кодовая база, которую подхватит любой Flutter-разработчик.' },
