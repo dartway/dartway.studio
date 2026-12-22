@@ -1,10 +1,10 @@
 export const support = {
   ru: {
     title: 'Поддержка мобильных и веб-приложений — DartWay',
-    description: 'Беру на поддержку работающие приложения, в том числе после другой команды. Мониторинг, исправление ошибок и обновления за 60 000 ₽ в месяц. Доработки согласуем отдельно.',
+    description: 'Беру на поддержку работающие приложения, в том числе после другой команды. Мониторинг, исправление ошибок и обновления — от 40 000 ₽ в месяц. Доработки согласуем отдельно.',
     eyebrow: 'Евгений Новиков · DartWay',
     heading: 'Поддержка приложения',
-    price: '60 000 ₽ в месяц',
+    price: 'от 40 000 ₽ в месяц',
     lead: 'Слежу за работой приложения, исправляю ошибки и выпускаю обновления. Беру на поддержку мобильные и веб-приложения других команд.',
     discuss: 'Обсудить проект',
     details: 'Что входит',
@@ -34,10 +34,10 @@ export const support = {
   },
   en: {
     title: 'Mobile and web app maintenance — DartWay',
-    description: 'I take over existing mobile and web apps, including apps built by other teams. Monitoring, fixes and updates for $750 a month. New features are quoted separately.',
+    description: 'I take over existing mobile and web apps, including apps built by other teams. Monitoring, fixes and updates start at $500/month. New features are quoted separately.',
     eyebrow: 'Evgenii Novikov · DartWay',
     heading: 'App maintenance',
-    price: '$750 a month',
+    price: 'From $500/month',
     lead: 'I take over your mobile or web app, even if another team built it. I monitor your services, fix bugs and ship updates.',
     discuss: 'Discuss your app',
     details: 'What’s included',

@@ -13,8 +13,7 @@ export default {
   "stats": {
     "managed": "Projects in progress",
     "live": "Projects launched",
-    "active": "Weekly active users",
-    "note": "{n} apps, estimated"
+    "active": "Weekly active accounts"
   },
   "work": {
     "title": "Selected projects",
@@ -53,7 +52,7 @@ export default {
       ],
       [
         "Take over an existing app",
-        "For $750 a month, I monitor your app, fix bugs and release updates. I quote new features separately.",
+        "Support starts at $500/month. I monitor your app, fix bugs and release updates. I quote new features separately.",
         "What’s included"
       ],
       [
@@ -177,7 +176,7 @@ export default {
       },
       {
         "q": "What happens after launch?",
-        "a": "For $750 a month, I monitor your app, fix bugs, release technical updates and help your team. I quote new features separately."
+        "a": "Support starts at $500/month. I monitor your app, fix bugs, release technical updates and help your team. I quote new features separately."
       }
     ]
   }
