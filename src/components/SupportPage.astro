@@ -9,6 +9,7 @@ interface Props { lang: 'en' | 'ru' }
 const { lang } = Astro.props;
 const t = support[lang];
 const email = 'evgenii@dartway.studio';
+const estimateMail = 'mailto:' + email + '?subject=' + encodeURIComponent(t.estimateSubject) + '&body=' + encodeURIComponent(t.estimateBody);
 const mailto = 'mailto:' + email + '?subject=' + encodeURIComponent(t.subject) + '&body=' + encodeURIComponent(t.message);
 ---
 <SiteLayout lang={lang} title={t.title} description={t.description} image={'/og-support-' + lang + '.png?v=20261222'} contactLabel={t.discuss}>
@@ -19,6 +20,7 @@ const mailto = 'mailto:' + email + '?subject=' + encodeURIComponent(t.subject) +
           <p class="eyebrow">{t.eyebrow}</p>
           <h1>{t.heading} <span>{t.price}</span></h1>
           <p class="lead">{t.lead}</p>
+          <p class="note">{t.note}</p>
           <div class="actions">
             <a class="btn" href="#contact" data-cta="support-contact">{t.discuss}</a>
             <a class="more" href="#included" data-cta="support-included">{t.details}</a>
@@ -49,6 +51,28 @@ const mailto = 'mailto:' + email + '?subject=' + encodeURIComponent(t.subject) +
     </table>
   </section>
 
+  <section class="wrap estimate" id="estimate">
+    <h2>{t.estimate}</h2>
+    <div class="estimate-grid">
+      <div>
+        <p>{t.brief}</p>
+        <p>{t.reply}</p>
+        <div class="actions">
+          <a class="btn" href={estimateMail} data-cta="estimate-email">{t.estimateButton}</a>
+          <a class="more" href="https://t.me/eu_novikov" data-cta="estimate-telegram">{t.telegram}</a>
+        </div>
+      </div>
+      <div>
+        <details>
+          <summary>{t.sample}</summary>
+          <p>{t.request}</p>
+          <p>{t.answer}</p>
+        </details>
+        <a class="case-link" href={(lang === 'ru' ? '/ru' : '') + '/work/moy-kapital/'} data-cta="estimate-case">{t.caseLink}</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap selected">
     <h2>{t.work}</h2>
     <WorkGrid lang={lang} only={Object.keys(t.names)} names={t.names} />
@@ -71,6 +95,17 @@ const mailto = 'mailto:' + email + '?subject=' + encodeURIComponent(t.subject) +
 </SiteLayout>
 <style>
   section.scope { padding-top: 3.3rem }
+  .pitch .note { font-size: .98rem; margin-top: .65rem }
+  .pitch h1 { overflow-wrap: break-word }
+  .estimate-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(2rem,5vw,5rem); align-items:start; margin-top:2rem }
+  .estimate p { font-size:clamp(1rem,1.5vw,1.1rem) }
+  .estimate .btn { white-space:normal; text-align:center; border-radius:.55rem }
+  details { background:var(--surface); padding:1.15rem 1.35rem; border-radius:.6rem }
+  summary { cursor:pointer; font-weight:650 }
+  details p:first-of-type { color:var(--text); margin-top:1rem }
+  details p:last-child { margin-bottom:0 }
+  .case-link { display:inline-block; margin-top:1.25rem; color:var(--accent); text-underline-offset:.24em }
+  @media(max-width:850px) { .estimate-grid { grid-template-columns:1fr } }
   .coverage { display:grid; grid-template-columns:1fr 1fr; gap:2rem 3rem; margin-top:2.25rem }
   .coverage div { padding-left:1.25rem; border-left:2px solid var(--accent) }
   .coverage p { margin:0 }
