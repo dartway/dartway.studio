@@ -4,7 +4,7 @@ title: Backup and recovery
 description: How to choose a backup schedule for your application, set recovery targets, check that restores work and decide which safeguards are worth the cost.
 group: Infrastructure
 minutes: 8
-sectionIds: [recovery-targets, backup-scope, retention, storage, security, verification, restore-testing, costs]
+sectionIds: [recovery-targets, backup-scope, retention, storage, security, verification, restore-testing, common-mistakes, costs]
 lang: en
 ---
 
@@ -116,9 +116,7 @@ Encryption protects the contents if someone obtains an archive. Access restricti
 
 ## Routine checks
 
-**GitLab, January 31, 2017.** A version mismatch caused the daily database export to fail. The mail server rejected the error alerts. When the team needed the backups, the destination bucket was empty. [GitLab incident review](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/)
-
-Check two outcomes independently. Did the latest backup reach storage? Would someone receive an alert if it failed to arrive? AWS covers [automated backups](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp03.html) and [periodic restore tests](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp04.html).
+Schedule checks for both [backup creation](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp03.html) and [data recovery](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp04.html).
 
 <table>
 <thead><tr><th scope="col">When</th><th scope="col">What the team checks</th><th scope="col">Evidence to expect</th></tr></thead>
@@ -151,6 +149,36 @@ Each test establishes only what the team actually exercised.
 In an isolated test, verify both permitted and restricted actions. A subscriber should be able to open a paid lesson and save progress. Someone without a subscription should be denied access. Disable real charges and notifications.
 
 Measure downtime from the interruption until a customer can complete the operation again. List any stages the team skipped during testing.
+
+<div class="jump" id="common-mistakes"></div>
+
+## Common backup mistakes
+
+### Counting a database replica as a backup
+
+A replica can keep the service running after a server failure, but an accidental deletion can reach it within seconds. Check whether the team can retrieve the deleted record as it stood before the mistake, once both databases have changed.
+
+### Monitoring the job and overlooking the destination
+
+In 2017, GitLab found that the bucket for its daily database exports was empty. A version mismatch caused the export to fail, and the mail server rejected the alerts. [GitLab incident review](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/)
+
+Check the age of the latest usable backup at the destination and confirm that a test alert reached its recipient. A job that never starts cannot report its own failure.
+
+### Relying on one administrator for both copies
+
+Even with two providers, a single corporate login can control access to both accounts and the decryption key. Establish who could retrieve and decrypt the archive if that login were locked.
+
+### Backing up the old storage location after a migration
+
+The job keeps succeeding while new contracts and photos go unprotected. Pick a document uploaded after the migration and ask the team to demonstrate a restore without access to the original.
+
+### Rolling back the entire database to recover one record
+
+Restoring a morning snapshot can erase afternoon orders while their payments remain at the bank. For a targeted repair, first assess whether the team can [restore a separate database](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html), retrieve the affected records and their relationships, and preserve later changes.
+
+### Estimating recovery time from a small sample
+
+Opening a few files proves those files are readable. To estimate downtime, time a recovery at a scale comparable to production, including archive retrieval, transfer, startup and application checks. [AWS guidance on recovery tests](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp04.html)
 
 <div class="jump" id="costs"></div>
 
