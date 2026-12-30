@@ -1,0 +1,96 @@
+---
+import SiteLayout from '../SiteLayout.astro';
+import BackupArt from './BackupArt.astro';
+import { chapters as russianChapters, englishChapters } from '../../data/handbook';
+interface Props { lang: 'ru' | 'en' }
+const { lang } = Astro.props;
+const ru = lang === 'ru';
+const chapters = ru ? russianChapters : englishChapters;
+const title = ru ? 'Энциклопедия разработки' : 'Software development handbook';
+const description = ru
+  ? 'За что отвечает команда разработки, какие решения остаются за владельцем продукта и как проверить результат.'
+  : 'What your software team handles, which decisions belong to you as a business owner and how to check the results.';
+---
+<SiteLayout lang={lang} title={title + (ru ? ' для бизнеса' : ' for business owners') + ' — DartWay'} description={description}>
+  <div class="wrap library">
+    <header>
+      <p class="eyebrow">DartWay &nbsp; / &nbsp; {ru ? 'AI-native разработка' : 'AI-native development'}</p>
+      <h1>{title}</h1>
+      <p class="intro">{description}</p>
+    </header>
+    <a class="feature" href="backup/" data-cta="library-backup">
+      <div class="art"><BackupArt/></div>
+      <div class="caption">
+        <div class="chapter-info">{ru ? 'Инфраструктура' : 'Infrastructure'} <span>·</span> {ru ? '10 минут чтения' : '10 min read'}</div>
+        <h2>{ru ? 'Резервное копирование' : 'Backup and recovery'}</h2>
+        <p>{ru ? 'Как выбрать частоту копирования, оценить последствия простоя и понять, за какую защиту стоит платить.' : 'How often to back up your data, what an outage could cost you and which safeguards are worth paying for.'}</p>
+        <span class="read">{ru ? 'Читать руководство' : 'Read the guide'} <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <section class="catalog" aria-labelledby="topics">
+      <h2 id="topics">{ru ? 'Области ответственности' : 'Areas of responsibility'}</h2>
+      <nav aria-label={ru ? 'Направления разработки' : 'Development topics'}>
+        {chapters.map(c => <a href={'#'+c.id}>{c.title} <small>{c.topics.length}</small></a>)}
+      </nav>
+      {chapters.map(c => <section id={c.id} class="group">
+        <h3>{c.title}</h3>
+        <dl>
+          {c.topics.map(([name,description,slug])=><div>
+            <dt>{slug ? <a href={slug+'/'}>{name} ↗</a> : name}</dt>
+            <dd>{description}</dd>
+          </div>)}
+        </dl>
+      </section>)}
+    </section>
+    <a class="read" href={ru ? '/ru/support/#included' : '/support/#included'} data-cta="library-support">{ru ? 'Что входит в поддержку приложения' : 'What app support covers'} →</a>
+  </div>
+</SiteLayout>
+<script>
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.catalog .group'));
+  const links = document.querySelectorAll<HTMLAnchorElement>('.catalog nav a');
+  function selectTopic() {
+    const active = groups.find(g => '#'+g.id === location.hash) ?? groups[0];
+    groups.forEach(g => g.hidden = g !== active);
+    links.forEach(a => a.setAttribute('aria-current', String(a.hash === '#'+active.id)));
+  }
+  links.forEach(link => link.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    e.preventDefault();
+    history.replaceState(null,'',link.hash);
+    selectTopic();
+  }));
+  window.addEventListener('hashchange', selectTopic);
+  selectTopic();
+</script>
+<style>
+  .library {padding-block:clamp(6.8rem,10vw,8.7rem) 5rem}
+  .eyebrow,.read,.group a{color:var(--accent-lightest)}
+  h1,h2{line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+  h1{font-size:clamp(1.9rem,5.3vw,4.1rem)}
+  .intro{font-size:clamp(1.05rem,1.7vw,1.28rem);line-height:1.5;max-width:46rem;margin:1.1rem 0 2rem}
+  .feature{display:flex;align-items:center;flex-direction:row-reverse;justify-content:space-between;position:relative;border:1px solid #665032;border-radius:18px;text-decoration:none;background:linear-gradient(103deg,#272728,#201e1b 60%,#362a18);overflow:hidden}
+  .art{width:40%;mask-image:linear-gradient(90deg,transparent,#000 22%)}.art :global(svg){display:block;width:100%;transition:transform .3s ease}
+  .feature:hover,.feature:focus-visible{border-color:var(--accent)}
+  @media(prefers-reduced-motion:no-preference){.feature:hover :global(svg){transform:translateY(-4px)}}
+  .caption{flex:1;padding:clamp(1.35rem,3.2vw,2.6rem);padding-right:0}
+  .chapter-info{font-size:.87rem;color:var(--muted)}.chapter-info span{padding:0 .35rem;color:var(--accent)}
+  h2{font-size:clamp(1.65rem,3.2vw,2.55rem)}
+  .caption h2{margin:.7rem 0}.caption p{max-width:33rem;line-height:1.55}
+  .read{display:inline-flex;gap:.7em;text-decoration:none;font-weight:650;align-items:center}
+  .read span{font-size:1.25em}.read:hover,.group a:hover{color:#fff}
+  .catalog{margin:clamp(2.6rem,5vw,4.5rem) 0 2rem}
+  .catalog h2{font-size:clamp(1.6rem,2.8vw,2.1rem);margin-bottom:1rem}
+  nav{display:flex;gap:clamp(.8rem,2.5vw,2.2rem);flex-wrap:wrap;border-bottom:1px solid var(--line)}
+  nav a{text-decoration:none;padding:.7rem 0;font-weight:600;color:var(--muted);border-bottom:2px solid transparent}
+  nav a:hover,nav a[aria-current=true]{color:var(--accent-lightest);border-color:var(--accent)}
+  small{font-weight:400;margin-left:.28rem;font-variant-numeric:tabular-nums}
+  .group{scroll-margin-top:11rem}h3{margin:1.5rem 0}.catalog:has(.group[hidden]) h3{display:none}
+  dl{margin:0}dl div{display:grid;grid-template-columns:33% 1fr;gap:3%;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+  dt{font-weight:620}dd{margin:0;color:var(--muted)}.group a{text-decoration:none}
+  @media(max-width:720px){
+    .feature{flex-direction:column}.caption{width:100%;padding:1.3rem}.art{width:100%;height:155px;mask-image:linear-gradient(0deg,transparent,#000 20%);background:#2e2519}.art :global(svg){height:100%}
+    nav{display:grid;grid-template-columns:auto auto;gap:0 10px;font-size:.9rem}nav a{padding:.55rem 0}nav small{margin:0}
+    dl div{display:block}dd{margin:.4rem 0 0;line-height:1.5}
+  }
+  @media(max-width:360px){nav{font-size:.79rem}.chapter-info{font-size:.78rem}.caption{padding:1rem}}
+</style>
