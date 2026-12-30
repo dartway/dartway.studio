@@ -87,11 +87,17 @@ body:has(.chapter) .top {background:var(--bg)}
 .chapter .brief-actions button {color:var(--text);border:1px solid var(--rule);padding:.55rem .8rem;border-radius:8px}
 .chapter .brief-actions button:hover{border-color:var(--gold)}
 .chapter .brief-actions .download {font-size:.86rem;font-weight:400;color:var(--soft);text-decoration:underline;text-underline-offset:.2em}
-.chapter .storage-options tbody th{width:23%}
-.chapter .storage-options tbody td:nth-child(2){width:32%}
-.chapter .storage-options a {font-weight:500}
+.chapter .storage-options small{display:block;font-size:.88em;font-weight:400;color:var(--soft);margin-top:.25rem}
+.chapter .storage-options a[href^="https://"]{font-size:1em}
+.chapter .storage-prices td:nth-child(even){font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+@media(min-width:651px){
+  .chapter :is(.storage-options,.storage-prices){table-layout:fixed;font-size:.875em;line-height:1.42}
+  .chapter :is(.storage-options,.storage-prices) :is(td,th){padding:.8rem .62rem;hyphens:auto}
+  .chapter .storage-options thead th:first-child{width:22%}
+  .chapter .storage-options thead th:nth-child(2){width:23%}
+  .chapter .storage-options thead th:nth-child(3){width:22%}
+}
 @media(max-width:650px){
-  .chapter .storage-options tbody :is(th,td:nth-child(2)){width:100%}
   .chapter .brief dt{padding:.72rem 0 .25rem}
   .chapter .brief dd{padding:0 0 .85rem;border:0}
   .chapter .brief-actions{font-size:.87rem;gap:.8rem}

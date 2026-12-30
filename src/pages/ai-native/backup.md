@@ -78,24 +78,54 @@ Align retention with contracts and data handling requirements. After a restore, 
 
 ## Where to store backups
 
-A cloud drive or an S3 bucket holds files. A backup service manages how copies are created and retained. Database recovery tools can return records to a specific point in time. A single application can use all three.
+For an occasional export, ease of use matters. A live database may need recovery to a precise moment. For a multi-year archive, compare storage fees and retrieval delays.
+
+Setup effort is an editorial estimate for a small team. “Immediate” means a download can begin without an archive retrieval step. Measure time to restart the application separately.
 
 <table class="storage-options">
-<thead><tr><th scope="col">Option</th><th scope="col">Best use</th><th scope="col">Limits and checks</th></tr></thead>
+<thead><tr><th scope="col">Option</th><th scope="col">Setup effort</th><th scope="col">Data access</th><th scope="col">Storage price</th></tr></thead>
 <tbody>
-<tr><th scope="row">Cloud drive<br><a href="https://support.google.com/drive/answer/2409045?hl=en">Google Drive</a></th><td data-label="Best use">An extra copy of an encrypted export that can be downloaded and opened independently.</td><td data-label="Limits and checks">Sync can propagate deletions. An unpinned version of an uploaded file may disappear after 30 days or 100 newer versions. Native Google Docs use a different history mechanism.</td></tr>
-<tr><th scope="row">Object storage<br><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html">Amazon S3</a></th><td data-label="Best use">Database exports, attachments and file versions with retention and deletion controls for individual versions.</td><td data-label="Limits and checks">Who creates a consistent database backup? Is versioning on? Which versions have Object Lock protection? A bucket alone answers none of these questions.</td></tr>
-<tr><th scope="row">Provider backups<br><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html">Amazon RDS</a></th><td data-label="Best use">Recover a managed database to a point before a mistake. RDS creates a new instance during point-in-time recovery.</td><td data-label="Limits and checks">Automated backups for an RDS instance have a <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html">35-day retention limit</a>. Allow time to connect the app, recover files and reconcile later transactions.</td></tr>
-<tr><th scope="row">Managed backup service<br><a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html">AWS Backup</a></th><td data-label="Best use">Central scheduling, storage and recovery tests for supported resources.</td><td data-label="Limits and checks">Does the plan cover newly added resources? Are copying and restore tests supported for this resource and region? Restoring a resource alone cannot prove that checkout works.</td></tr>
-<tr><th scope="row">Second provider<br><a href="https://www.backblaze.com/docs/cloud-storage-object-lock">Backblaze B2</a></th><td data-label="Best use">An additional copy with independent access when losing the primary cloud account is a risk.</td><td data-label="Limits and checks">Can you retrieve the key and download the archive without the first provider? Is there enough bandwidth and time to transfer it? Where will the application run?</td></tr>
+<tr><th scope="row"><a href="https://one.google.com/about/plans">Google Drive</a><small>Cloud drive</small></th><td data-label="Setup effort"><strong>Low</strong><small>Upload an existing export</small></td><td data-label="Data access">Immediate</td><td data-label="Storage price">Part of the plan. Up to 15 GB free across the Google account</td></tr>
+<tr><th scope="row"><a href="https://aws.amazon.com/rds/faqs/">Amazon RDS</a><small>Database backups</small></th><td data-label="Setup effort"><strong>Low</strong><small>Existing RDS database</small></td><td data-label="Data access">After a new instance is created</td><td data-label="Storage price">Included up to the account’s total provisioned RDS database storage in that region</td></tr>
+<tr><th scope="row"><a href="https://aws.amazon.com/s3/pricing/">S3 Standard</a><small>Object storage</small></th><td data-label="Setup effort"><strong>Moderate</strong><small>Configure exports and versioning</small></td><td data-label="Data access">Immediate</td><td data-label="Storage price">$23 per 1,000 GB per month</td></tr>
+<tr><th scope="row"><a href="https://aws.amazon.com/s3/pricing/">S3 Deep Archive</a><small>Cold storage</small></th><td data-label="Setup effort"><strong>Moderate</strong><small>Define transition and retention rules</small></td><td data-label="Data access">Typically within 12 hours with standard retrieval</td><td data-label="Storage price">$0.99 per 1,000 GB per month, 180-day minimum</td></tr>
+<tr><th scope="row"><a href="https://www.backblaze.com/cloud-storage/pricing">Backblaze B2</a><small>Second provider</small></th><td data-label="Setup effort"><strong>Moderate</strong><small>Separate access and copying</small></td><td data-label="Data access">Immediate for regular objects</td><td data-label="Storage price">$6.95 per TB per 30 days on B2 Cloud Storage</td></tr>
+<tr><th scope="row"><a href="https://aws.amazon.com/backup/pricing/">AWS Backup</a><small>Managed service</small></th><td data-label="Setup effort"><strong>Moderate</strong><small>Plans, resources and permissions</small></td><td data-label="Data access">Varies by resource and backup tier</td><td data-label="Storage price">Resource-specific. For instance, $50 per 1,000 GB per month for warm EFS backups</td></tr>
 </tbody>
 </table>
+
+<div class="jump" id="cold-storage"></div>
+
+AWS figures are in US dollars for Northern Virginia as of December 30, 2026. EFS is Amazon’s file system. Its backup rate does not apply to databases or S3 objects.
+
+### How much cold storage saves
+
+For 1,000 GB in S3, **Deep Archive cuts monthly storage costs by about 96% compared with Standard**. The difference matters most when you keep years of copies and rarely retrieve them.
+
+<table class="storage-prices">
+<thead><tr><th scope="col">S3 class</th><th scope="col">Monthly storage</th><th scope="col">Retrieval time</th><th scope="col">Retrieving 1,000 GB</th></tr></thead>
+<tbody>
+<tr><th scope="row">Standard</th><td data-label="Monthly storage">$23</td><td data-label="Retrieval time">Immediate</td><td data-label="Retrieving 1,000 GB">No retrieval fee</td></tr>
+<tr><th scope="row">Glacier Flexible Retrieval</th><td data-label="Monthly storage">$3.60</td><td data-label="Retrieval time">Typically 3–5 hours</td><td data-label="Retrieving 1,000 GB">$10</td></tr>
+<tr><th scope="row">Glacier Deep Archive</th><td data-label="Monthly storage">$0.99</td><td data-label="Retrieval time">Typically within 12 hours</td><td data-label="Retrieving 1,000 GB">$20</td></tr>
+</tbody>
+</table>
+
+The example uses 1,000 GB and standard retrieval. Requests, temporary copies and applicable transfer charges are extra. Flexible Retrieval has a 90-day minimum storage charge and Deep Archive a 180-day minimum. Deleting objects early incurs a charge for the remaining period. [Regional S3 price list](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/us-east-1/index.json) · [Storage terms](https://aws.amazon.com/s3/pricing/) · [Retrieval options](https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html)
+
+**Decision rule.** If checkout must return within an hour, keep the latest usable copy immediately accessible. For monthly snapshots retained for years that can wait until the next day, consider Deep Archive.
+
+### Service limitations
+
+- **Google Drive.** An unpinned version of an uploaded file may disappear after 30 days or 100 newer versions. Native Google Docs use a separate version history. [Google’s version policy](https://support.google.com/drive/answer/2409045?hl=en)
+- **Amazon RDS.** Automated backups for an instance have a [35-day retention limit](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html). Point-in-time recovery [creates a new instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html). Allow time to reconnect the application and reconcile subsequent transactions.
+- **AWS Backup.** Confirm that the plan covers new resources and that the region supports [restore testing](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html) for them.
+- **Second provider.** Verify access to the archive and keys if the primary account is locked. Identify where the application would run and how long a transfer would take. [B2 version protection](https://www.backblaze.com/docs/cloud-storage-object-lock)
 
 **Combining options.** A store using RDS and S3 could keep fast database recovery with the provider, version its attachments and keep a protected copy beyond the production account’s control. To recover a particular date, the team needs a reliable link between each database record and the correct file version. Test recovery without access to the originals.
 
 **Protection from deletion.** Versioning preserves earlier contents. An account with permission to permanently delete versions can still erase that history. In S3 Object Lock governance mode, authorized users can bypass retention. In compliance mode, even the account administrator cannot shorten the protection period on a locked version. An excessively long period can commit you to years of storage costs. [S3 Object Lock modes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) · [AWS Backup Vault Lock](https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html)
 
-**Retrieval time.** Standard retrieval from S3 Glacier Flexible Retrieval typically takes 3–5 hours. For Deep Archive it typically takes up to 12 hours. Transfer, database startup and application checks come next. A store that needs checkout back in an hour needs faster access to recent copies. [AWS retrieval options](https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html)
 
 **Independence.** The 3-2-1 guideline calls for three copies including live data, two storage types and one off-site copy. To protect against losing the main account, verify independent access to the backup account, keys and billing. [Microsoft backup strategy](https://learn.microsoft.com/en-us/azure/backup/azure-backup-3-2-1-1-0-strategy)
 

@@ -41,6 +41,8 @@ Identify what each layer covers. Compare the deployment with the [storage sectio
 
 Where a failure scenario remains uncovered, compare two ways to address it by recovery time, storage and full retrieval costs. Identify missing inputs. Check limits against supplied documentation for the actual version and plan.
 
+Compare the same region, volume and retention period. Separate setup effort, delay before download, transfer time and application startup. Include monthly storage, full retrieval fees, minimum billed duration and early deletion charges. Record the currency, date and price source. Never transfer an example price to another service or region.
+
 ## Impact
 
 Calculate exposure from the latest verified consistent recovery point to the outage. Measure downtime from interruption to successful completion of the chosen operation. Identify excluded stages such as emergency access. Do not add concurrent stages together.
