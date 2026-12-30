@@ -3,7 +3,7 @@ export const chapters = [
     title: 'Инфраструктура', id: 'infrastructure',
     topics: [
       ['Резервное копирование', 'Сколько данных компания может потерять и через какое время возобновит работу.', 'backup'],
-      ['Управление доступами', 'Кто контролирует домен, серверы и публикацию приложения при смене подрядчика.'],
+      ['Управление доступами', 'Кто контролирует домен, серверы и публикацию приложения при смене подрядчика.', 'access-management'],
       ['Архитектура инфраструктуры', 'Какие операции остановятся, если один из внешних сервисов станет недоступен.'],
       ['Тестовая среда', 'Как проверять изменения без реальных списаний и рассылок клиентам.'],
       ['Безопасность инфраструктуры', 'Что защищает облачный провайдер и за какие настройки отвечает команда.'],
@@ -58,7 +58,7 @@ export const englishChapters = [
     title: 'Infrastructure', id: 'infrastructure',
     topics: [
       ['Backup and recovery', 'How much data the business can afford to lose and how soon it needs to be back online.', 'backup'],
-      ['Access management', 'Who controls the domain, servers and app store accounts when you switch providers.'],
+      ['Access management', 'Who controls the domain, servers and app store accounts when you switch providers.', 'access-management'],
       ['Infrastructure architecture', 'Which parts of your business would stop if a third-party service went down.'],
       ['Test environments', 'How the team can test changes without charging customers or sending real notifications.'],
       ['Infrastructure security', 'What your cloud provider protects and which settings your team manages.'],

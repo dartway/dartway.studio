@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../SiteLayout.astro';
 import '../../styles/handbook.css';
-const {title,description,group,minutes,lang,sectionIds} = Astro.props.frontmatter;
+const {title,seoTitle,description,group,minutes,lang,sectionIds} = Astro.props.frontmatter;
 const ru = lang === 'ru';
 const prefix = ru ? '/ru' : '';
 const contents = ru ? 'Содержание' : 'Contents';
@@ -13,7 +13,7 @@ const schema = {
   publisher:{'@type':'Organization', name:'DartWay', url:Astro.site?.href},
 };
 ---
-<SiteLayout lang={lang} title={ru ? title + ' приложения — руководство для бизнеса | DartWay' : title + ' for business owners | DartWay'} description={description} pageType="article">
+<SiteLayout lang={lang} title={seoTitle ?? (ru ? title + ' приложения — руководство для бизнеса | DartWay' : title + ' for business owners | DartWay')} description={description} pageType="article">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')} />
   <div class="chapter">
     <div class="track" aria-hidden="true"></div>

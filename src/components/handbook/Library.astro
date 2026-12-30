@@ -27,6 +27,14 @@ const description = ru
         <span class="read">{ru ? 'Читать руководство' : 'Read the guide'} <span aria-hidden="true">→</span></span>
       </div>
     </a>
+    <a class="next-chapter" href="access-management/" data-cta="library-access">
+      <div>
+        <span class="chapter-info">{ru ? 'Инфраструктура' : 'Infrastructure'} <span>·</span> {ru ? '8 минут чтения' : '8 min read'}</span>
+        <h2>{ru ? 'Управление доступами' : 'Access management'}</h2>
+        <p>{ru ? 'Как сменить подрядчика и сохранить контроль над кодом, облаком и выпуском обновлений.' : 'How to switch providers and keep control of source code, cloud services and app releases.'}</p>
+      </div>
+      <span aria-hidden="true">→</span>
+    </a>
     <section class="catalog" aria-labelledby="topics">
       <h2 id="topics">{ru ? 'Области ответственности' : 'Areas of responsibility'}</h2>
       <nav aria-label={ru ? 'Направления разработки' : 'Development topics'}>
@@ -78,6 +86,12 @@ const description = ru
   .caption h2{margin:.7rem 0}.caption p{max-width:33rem;line-height:1.55}
   .read{display:inline-flex;gap:.7em;text-decoration:none;font-weight:650;align-items:center}
   .read span{font-size:1.25em}.read:hover,.group a:hover{color:#fff}
+  .next-chapter{margin-top:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:clamp(1.25rem,3.2vw,2.6rem);border:1px solid var(--line);background:var(--surface);text-decoration:none;border-radius:18px}
+  .next-chapter:hover,.next-chapter:focus-visible{border-color:var(--accent)}
+  .next-chapter h2{font-size:clamp(1.5rem,2.6vw,2.1rem);margin:.5rem 0}
+  .next-chapter p{margin:0;line-height:1.5;max-width:42rem}
+  .next-chapter>span{font-size:1.6rem;color:var(--accent-lightest)}
+  @media(max-width:480px){.next-chapter>span{display:none}}
   .catalog{margin:clamp(2.6rem,5vw,4.5rem) 0 2rem}
   .catalog h2{font-size:clamp(1.6rem,2.8vw,2.1rem);margin-bottom:1rem}
   nav{display:flex;gap:clamp(.8rem,2.5vw,2.2rem);flex-wrap:wrap;border-bottom:1px solid var(--line)}
